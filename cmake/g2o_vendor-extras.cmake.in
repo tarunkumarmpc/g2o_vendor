@@ -1,0 +1,11 @@
+include(CMakeFindDependencyMacro)
+
+set(_g2o_vendor_prefix "${CMAKE_CURRENT_LIST_DIR}/../../..")
+
+if(EXISTS "${_g2o_vendor_prefix}/lib/cmake/g2o/g2oConfig.cmake")
+  find_package(g2o CONFIG REQUIRED PATHS "${_g2o_vendor_prefix}" NO_DEFAULT_PATH)
+else()
+  find_dependency(g2o CONFIG REQUIRED)
+endif()
+
+unset(_g2o_vendor_prefix)
